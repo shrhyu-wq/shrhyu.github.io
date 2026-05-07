@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>김민수 | 자기소개</title>
+    <meta
+      name="description"
+      content="사용자에게 가치 있는 서비스를 만들고 싶은 웹 개발자 김민수의 자기소개 페이지"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #0a192f;
+        --bg2: #0b1b34;
+        --text: #ccd6f6;
+        --muted: #8892b0;
+        --muted2: rgba(136, 146, 176, 0.72);
+        --line: rgba(136, 146, 176, 0.28);
+        --card: rgba(255, 255, 255, 0.03);
+        --card2: rgba(255, 255, 255, 0.05);
+        --shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+        --accent: #64ffda;
+        --accentSoft: rgba(100, 255, 218, 0.14);
+        --radius: 14px;
+        --max: 1120px;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+          "Courier New", monospace;
+        --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR",
+          "Apple SD Gothic Neo", "Malgun Gothic", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+
+      [data-theme="light"] {
+        color-scheme: light;
+        --bg: #f8fafc;
+        --bg2: #f1f5f9;
+        --text: #0f172a;
+        --muted: #475569;
+        --muted2: rgba(71, 85, 105, 0.78);
+        --line: rgba(71, 85, 105, 0.22);
+        --card: rgba(15, 23, 42, 0.04);
+        --card2: rgba(15, 23, 42, 0.06);
+        --shadow: 0 18px 55px rgba(15, 23, 42, 0.12);
+        --accent: #0f766e;
+        --accentSoft: rgba(15, 118, 110, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--text);
+        background: radial-gradient(900px 480px at 20% 20%, rgba(100, 255, 218, 0.08), transparent 55%),
+          radial-gradient(800px 420px at 75% 10%, rgba(100, 255, 218, 0.06), transparent 55%),
+          linear-gradient(180deg, var(--bg), var(--bg2));
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid rgba(100, 255, 218, 0.5);
+        outline-offset: 3px;
+        border-radius: 10px;
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        background: var(--text);
+        color: var(--bg);
+        padding: 10px 12px;
+        border-radius: 12px;
+        z-index: 999;
+      }
+      .skip:focus {
+        left: 14px;
+        top: 14px;
+      }
+
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 56px;
+        padding: 0;
+        min-height: 100vh;
+      }
+
+      aside.left {
+        position: sticky;
+        top: 0;
+        align-self: start;
+        height: 100vh;
+        padding: 90px 0 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .avatarRow {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      .avatar {
+        width: 88px;
+        height: 88px;
+        border-radius: 999px;
+        border: 1px solid rgba(100, 255, 218, 0.28);
+        background: var(--card2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+        position: relative;
+        flex: 0 0 auto;
+      }
+      [data-theme="light"] .avatar {
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+      }
+      .avatar::after {
+        content: "";
+        position: absolute;
+        inset: -28px;
+        background: radial-gradient(circle at 25% 20%, rgba(100, 255, 218, 0.18), transparent 55%);
+        pointer-events: none;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: saturate(1.04) contrast(1.02);
+      }
+
+      .name {
+        margin: 0;
+        font-size: clamp(34px, 4.2vw, 52px);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+      .role {
+        margin: 12px 0 0;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        opacity: 0.92;
+      }
+      .tagline {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 46ch;
+      }
+
+      .leftActions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .btn {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+        font-size: 13px;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(100, 255, 218, 0.35);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .btn.primary {
+        border-color: rgba(100, 255, 218, 0.42);
+        background: linear-gradient(135deg, rgba(100, 255, 218, 0.08), transparent);
+      }
+
+      .btn .kbd {
+        font-family: var(--mono);
+        font-size: 11px;
+        opacity: 0.85;
+        margin-left: 6px;
+        color: var(--muted);
+      }
+
+      nav.toc {
+        margin-top: 34px;
+        display: grid;
+        gap: 8px;
+      }
+      .toc a {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 10px;
+        border-radius: 12px;
+        color: var(--muted);
+        transition: background 140ms ease, color 140ms ease, transform 140ms ease;
+      }
+      .toc a:hover {
+        transform: translateX(2px);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .toc a[aria-current="true"] {
+        color: var(--text);
+      }
+      .toc .n {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--accent);
+        opacity: 0.9;
+      }
+      .toc .l {
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .social {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 10px 0 0;
+      }
+      .social a {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 10px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+        transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+      }
+      .social a:hover {
+        border-color: rgba(100, 255, 218, 0.35);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      main.right {
+        padding: 90px 0 70px;
+      }
+
+      section {
+        padding: 18px 0;
+        border-bottom: 1px solid rgba(136, 146, 176, 0.18);
+      }
+      [data-theme="light"] section {
+        border-bottom-color: rgba(71, 85, 105, 0.18);
+      }
+      section:last-of-type {
+        border-bottom: none;
+      }
+
+      .sectionHead {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .sectionHead .num {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--accent);
+      }
+      .sectionHead h2 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      .sectionHead .rule {
+        height: 1px;
+        flex: 1;
+        background: var(--line);
+        margin-left: 6px;
+        transform: translateY(-4px);
+      }
+
+      .prose {
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 68ch;
+      }
+      .prose strong {
+        color: var(--text);
+        font-weight: 720;
+      }
+      .prose a {
+        color: var(--text);
+        border-bottom: 1px dashed rgba(100, 255, 218, 0.35);
+        padding-bottom: 1px;
+      }
+      .prose a:hover {
+        border-bottom-color: rgba(100, 255, 218, 0.7);
+      }
+
+      .panel {
+        margin-top: 14px;
+        border: 1px solid rgba(136, 146, 176, 0.18);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+        border-radius: var(--radius);
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+      [data-theme="light"] .panel {
+        border-color: rgba(71, 85, 105, 0.18);
+      }
+
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      ul.clean {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+      ul.clean li {
+        margin: 8px 0;
+      }
+      ul.clean li::marker {
+        color: rgba(100, 255, 218, 0.6);
+      }
+
+      .quote {
+        margin-top: 14px;
+        padding: 16px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(100, 255, 218, 0.22);
+        background: linear-gradient(135deg, rgba(100, 255, 218, 0.08), transparent);
+      }
+      .quote .q {
+        margin: 0 0 8px;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+      .quote .s {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .item {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 14px;
+        padding: 14px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(136, 146, 176, 0.18);
+        background: var(--card);
+      }
+      [data-theme="light"] .item {
+        border-color: rgba(71, 85, 105, 0.18);
+      }
+      .when {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted2);
+      }
+      .what {
+        margin: 0;
+        color: var(--text);
+      }
+      .desc {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .goalGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .goal {
+        border: 1px solid rgba(136, 146, 176, 0.18);
+        border-radius: var(--radius);
+        background: var(--card);
+        padding: 14px;
+        min-height: 120px;
+      }
+      [data-theme="light"] .goal {
+        border-color: rgba(71, 85, 105, 0.18);
+      }
+      .goal .t {
+        font-weight: 740;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+      .goal .b {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      footer {
+        margin-top: 30px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .footRow {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(136, 146, 176, 0.18);
+      }
+      [data-theme="light"] .footRow {
+        border-top-color: rgba(71, 85, 105, 0.18);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+        background: rgba(10, 25, 47, 0.8);
+        border: 1px solid rgba(136, 146, 176, 0.22);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease, transform 180ms ease;
+        max-width: min(560px, calc(100vw - 28px));
+        font-size: 13px;
+      }
+      [data-theme="light"] .toast {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(71, 85, 105, 0.22);
+        color: rgba(15, 23, 42, 0.88);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-4px);
+      }
+
+      @media (max-width: 700px) {
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        aside.left {
+          position: relative;
+          height: auto;
+          padding: 34px 0 0;
+        }
+        .avatar {
+          width: 76px;
+          height: 76px;
+        }
+        main.right {
+          padding: 10px 0 60px;
+        }
+        .grid2,
+        .goalGrid {
+          grid-template-columns: 1fr;
+        }
+        .item {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        nav,
+        .leftActions,
+        .social,
+        .toast {
+          display: none !important;
+        }
+        body {
+          background: #fff !important;
+          color: #000 !important;
+        }
+        .wrap {
+          max-width: 100%;
+          padding: 0;
+        }
+        aside.left {
+          position: relative;
+          height: auto;
+          padding: 0;
+        }
+        main.right {
+          padding: 0;
+        }
+        .panel {
+          box-shadow: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#content">본문 바로가기</a>
+
+    <div class="wrap layout" id="content">
+      <aside class="left" aria-label="고정 소개">
+        <div>
+          <div class="avatarRow" aria-label="프로필">
+            <div class="avatar">
+              <img
+                src="C:/Users/Admin/.cursor/projects/d-8-3-1-1-cursorstudy/assets/c__Users_Admin_AppData_Roaming_Cursor_User_workspaceStorage_4aa00da3c874d6f07350fb6bcca1a223_images_P-57c16e30-6289-4d1c-a0af-08494f52a910.png"
+                alt="김민수 프로필 이미지"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div>
+              <div style="font-family: var(--mono); color: var(--accent); font-size: 12px; margin-bottom: 4px">
+                Hi, I’m
+              </div>
+              <div style="color: var(--muted); font-size: 13px">사용자 가치 중심의 개발자</div>
+            </div>
+          </div>
+          <h1 class="name" id="top">김민수</h1>
+          <p class="role">Software Developer · Web</p>
+          <p class="tagline">
+            사용자에게 가치 있는 서비스를 만들고 싶습니다. 빠른 학습과 협업을 바탕으로, 제품의 경험을
+            더 편리하고 효율적으로 개선하는 기술적 솔루션을 고민합니다.
+          </p>
+
+          <div class="leftActions" aria-label="빠른 동작">
+            <button class="btn" type="button" id="themeBtn" aria-label="테마 전환">
+              Theme <span class="kbd" aria-hidden="true">T</span>
+            </button>
+            <button class="btn" type="button" id="copyBtn">
+              Copy <span class="kbd" aria-hidden="true">C</span>
+            </button>
+            <button class="btn primary" type="button" id="printBtn">
+              Print <span class="kbd" aria-hidden="true">P</span>
+            </button>
+          </div>
+
+          <nav class="toc" aria-label="목차">
+            <a class="navlink" href="#motivation"><span class="n">01</span><span class="l">Motivation</span></a>
+            <a class="navlink" href="#traits"><span class="n">02</span><span class="l">Traits</span></a>
+            <a class="navlink" href="#motto"><span class="n">03</span><span class="l">Motto</span></a>
+            <a class="navlink" href="#experience"><span class="n">04</span><span class="l">Experience</span></a>
+            <a class="navlink" href="#goals"><span class="n">05</span><span class="l">Goals</span></a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="social" aria-label="소셜 링크 (샘플)">
+            <a href="#" aria-label="GitHub (샘플 링크)">GitHub</a>
+            <a href="#" aria-label="LinkedIn (샘플 링크)">LinkedIn</a>
+            <a href="#" aria-label="Email (샘플 링크)">Email</a>
+          </div>
+          <footer>
+            <div class="footRow">
+              <div>© <span id="year"></span> Kim Minsoo</div>
+              <div style="font-family: var(--mono)">T Theme · C Copy · P Print</div>
+            </div>
+          </footer>
+        </div>
+      </aside>
+
+      <main class="right" aria-label="본문">
+        <section id="motivation" data-title="지원동기">
+          <div class="sectionHead">
+            <span class="num">01.</span>
+            <h2>지원 동기 및 포부</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="prose">
+            귀사의 혁신적인 기술력과 우수한 개발 문화는 업계에서 인정받고 있습니다. 저는 그러한 환경에서
+            제 기술적 역량을 더 발전시키고, 사용자에게 의미 있는 가치를 만드는 프로젝트에 기여하고
+            싶습니다. 빠르게 변화하는 IT 업계에서 새로운 기술을 학습하고 적용하는 것에 흥미가 크며,
+            사용자 경험을 개선하는 솔루션을 꾸준히 찾아왔습니다.
+          </div>
+          <div class="panel">
+            <div class="prose" style="margin: 0">
+              <strong>키워드</strong>: 사용자 가치 · UX 개선 · 빠른 학습 · 협업 · 문제 해결
+            </div>
+          </div>
+        </section>
+
+        <section id="traits" data-title="장단점">
+          <div class="sectionHead">
+            <span class="num">02.</span>
+            <h2>성격의 장단점</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="grid2">
+            <div class="panel">
+              <div class="prose" style="margin: 0">
+                <strong>장점</strong>
+                <ul class="clean">
+                  <li>꾸준한 학습 의지: 온라인 강의 + 사이드 프로젝트로 트렌드를 따라갑니다.</li>
+                  <li>협업과 소통: 개발/디자인/기획과의 원활한 커뮤니케이션을 중요하게 생각합니다.</li>
+                  <li>문제 해결 지향: 복잡한 버그/이슈에서 다양한 접근으로 해결책을 찾습니다.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="prose" style="margin: 0">
+                <strong>단점 (개선 중)</strong><br />
+                완벽주의 성향으로 코드 완성도에 몰입해 일정에 영향을 줄 수 있었습니다. 이를 개선하기 위해
+                “우선순위/가치/리스크”를 먼저 정리하고, 적정 수준의 완성도 기준을 세워 마감-품질 균형을
+                맞추는 연습을 하고 있습니다.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="motto" data-title="생활신조">
+          <div class="sectionHead">
+            <span class="num">03.</span>
+            <h2>생활신조</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="quote" role="note" aria-label="생활신조 인용문">
+            <p class="q">“기술은 사람을 위해 존재한다”</p>
+            <p class="s">
+              개발자로서 항상 사용자의 관점에서 생각하려 노력합니다. 아무리 기술적으로 뛰어난 코드라도
+              실제 사용자에게 도움이 되지 않는다면 의미가 없다고 생각합니다. 사용자가 더 편리하고
+              효율적으로 업무를 처리할 수 있도록 돕는 것이 개발자의 사명이라고 믿습니다.
+            </p>
+          </div>
+        </section>
+
+        <section id="experience" data-title="경험">
+          <div class="sectionHead">
+            <span class="num">04.</span>
+            <h2>학창시절 경험 및 특이사항</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="timeline" aria-label="경험 타임라인">
+            <div class="item">
+              <div class="when">대학교 3학년</div>
+              <div>
+                <p class="what"><strong>교내 해커톤 우수상</strong> · “지역 상권 활성화 앱”</p>
+                <p class="desc">
+                  팀장으로 5명의 팀원과 48시간 동안 <strong>React Native</strong>로 모바일 앱을 완성했습니다.
+                  백엔드 API 설계부터 프론트엔드 구현까지 전 과정에 참여하며 풀스택 개발 경험을 쌓았고,
+                  짧은 시간 내 팀원들의 역량을 파악해 업무를 효율적으로 분배하는 리더십을 발휘했습니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="when">대학교 4년</div>
+              <div>
+                <p class="what"><strong>컴퓨터공학과 학회 멘토링</strong></p>
+                <p class="desc">
+                  후배들에게 프로그래밍을 가르치며 복잡한 개념을 쉽게 설명하는 능력을 기를 수 있었습니다.
+                  이는 팀 내 코드 리뷰와 기술 공유를 할 때 큰 도움이 되고 있습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="goals" data-title="입사 후 포부">
+          <div class="sectionHead">
+            <span class="num">05.</span>
+            <h2>입사 후 포부</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="goalGrid" aria-label="목표">
+            <div class="goal">
+              <div class="t">빠른 적응</div>
+              <p class="b">개발 문화와 코딩 컨벤션에 빠르게 적응해 팀의 일원으로 역할을 다하겠습니다.</p>
+            </div>
+            <div class="goal">
+              <div class="t">단기 성과</div>
+              <p class="b">
+                업무를 성실히 수행하며 도메인 이해도를 높이고, 협업을 통해 개발 실력을 향상시키겠습니다.
+              </p>
+            </div>
+            <div class="goal">
+              <div class="t">중장기 성장</div>
+              <p class="b">
+                기술 리더로 성장해 멘토링과 프로세스 개선에 기여하겠습니다. 클라우드/마이크로서비스
+                전문성을 쌓아 확장성과 안정성을 높이겠습니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="prose" style="margin: 0">
+              궁극적으로는 귀사와 함께 성장하여 IT 업계에서 인정받는 개발자가 되고, 사용자에게 진정한
+              가치를 제공하는 혁신적인 서비스 개발에 핵심적인 역할을 담당하고 싶습니다.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true" id="toast">
+      <span id="toastText">복사했습니다.</span>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const printBtn = document.getElementById("printBtn");
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+
+      const navLinks = Array.from(document.querySelectorAll("nav .navlink"));
+      const sections = Array.from(document.querySelectorAll("main section[id]"));
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(() => toast.classList.remove("show"), 1600);
+      }
+
+      function setTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        localStorage.setItem("theme", theme);
+        showToast(theme === "light" ? "라이트 테마로 전환" : "다크 테마로 전환");
+      }
+
+      function toggleTheme() {
+        const current = root.getAttribute("data-theme") || "dark";
+        setTheme(current === "dark" ? "light" : "dark");
+      }
+
+      function preferInitialTheme() {
+        const saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") return saved;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
+      }
+
+      function buildSummaryText() {
+        return [
+          "김민수 | 자기소개 요약",
+          "",
+          "한줄소개: 사용자에게 가치 있는 서비스를 만들고 싶은 웹 개발자",
+          "핵심: 빠른 학습, 협업/소통, 문제 해결 지향",
+          "생활신조: 기술은 사람을 위해 존재한다",
+          "경험: 교내 해커톤(React Native) 우수상, 학회 멘토링/코드리뷰/기술공유",
+          "포부: 문화/컨벤션 빠른 적응 → 단기 성과 → 기술리더 성장(클라우드/마이크로서비스)",
+        ].join("\n");
+      }
+
+      async function copySummary() {
+        const text = buildSummaryText();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("요약을 클립보드에 복사했습니다.");
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "true");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("요약을 복사했습니다.");
+        }
+      }
+
+      function markActiveNav(id) {
+        for (const a of navLinks) {
+          const active = a.getAttribute("href") === "#" + id;
+          a.setAttribute("aria-current", active ? "true" : "false");
+        }
+      }
+
+      function setupScrollSpy() {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (!visible) return;
+            markActiveNav(visible.target.id);
+          },
+          { rootMargin: "-18% 0px -70% 0px", threshold: [0.08, 0.14, 0.22] }
+        );
+
+        for (const s of sections) obs.observe(s);
+      }
+
+      function smoothScrollFromNav() {
+        document.addEventListener("click", (e) => {
+          const a = e.target.closest("a.navlink");
+          if (!a) return;
+          const hash = a.getAttribute("href");
+          if (!hash || !hash.startsWith("#")) return;
+          const el = document.querySelector(hash);
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          history.pushState(null, "", hash);
+        });
+      }
+
+      function setupHotkeys() {
+        document.addEventListener("keydown", (e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          const tag = (document.activeElement && document.activeElement.tagName) || "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+          const key = (e.key || "").toLowerCase();
+          if (key === "t") toggleTheme();
+          if (key === "c") copySummary();
+          if (key === "p") window.print();
+        });
+      }
+
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+
+      setTheme(preferInitialTheme());
+      themeBtn.addEventListener("click", toggleTheme);
+      copyBtn.addEventListener("click", copySummary);
+      printBtn.addEventListener("click", () => window.print());
+
+      smoothScrollFromNav();
+      setupScrollSpy();
+      setupHotkeys();
+    </script>
+  </body>
+</html>
